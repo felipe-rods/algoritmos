@@ -1,18 +1,18 @@
-def busca_menor(array):
-    menor_numero = array[0]
-    menor_indice = 0
-    for i in range(1, len(array)):
-        if array[i] < menor_numero:
-            menor_numero = array[i]
-            menor_indice = i
-    return menor_indice
+def search_low(arr):
+    lowest_index = 0
+    lowest_number = arr[0]
+    for i in range(1, len(arr)):
+        if arr[i] < lowest_number:
+            lowest_number = arr[i]
+            lowest_index = i
+    return lowest_index
 
-def ordenacao_por_selecao(array):
-    novo_array = []
-    for i in range(len(array)):
-        menor_numero = busca_menor(array)
-        novo_array.append(array.pop(menor_numero))
-    return novo_array
+def sort_selection(arr):
+    new_arr = []
+    for i in range(len(arr)):
+        lowest = search_low(arr)
+        new_arr.append(arr.pop(lowest))
+    return new_arr
 
-lista = [2, 1, 6, 3, 4, 7, -2, -1, 0, 8]
-print(ordenacao_por_selecao(lista))
+lista = [8, 2, 4, 1, 12, 10, 3, 6, 5, 9]
+print(sort_selection(lista))
